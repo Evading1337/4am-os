@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4am.gg — Custom Windows Playbook &amp; Tweaking Suite</title>
+  <meta name="description" content="4am OS verwandelt ein normales Windows 10 oder 11 in eine minimale Low-Latency Gaming-Umgebung – mit eigener Playbook-Engine, Drift-Repair, CpuService und 84 Live-Toggles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon"><b>4</b><small>am</small></span>
+        <span class="brand-text">4am<span>.gg</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#preview">Toolkit UI</a>
+        <a href="#playbook">4am OS Playbook</a>
+        <a href="#cpuservice">CpuService &amp; Drift</a>
+        <a href="#guide">Guide</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/Evading1337/4am-os/releases/latest/download/4am.exe" class="btn btn-blue btn-sm">Download 4am.exe</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-center">
+        <div class="hero-tag">WINDOWS 10 &amp; 11 (HOME &amp; PRO)  ·  BUILT-IN PLAYBOOK ENGINE  ·  NO CUSTOM ISO</div>
+        <h1>Stock Windows.<br />Transformed into <span>4am OS.</span></h1>
+        <p class="hero-desc">
+          Kein unsicheres Custom-ISO nötig: <strong>4am</strong> läuft direkt auf deiner frischen Windows-Installation,
+          entfernt OS-Bloatware &amp; Telemetrie, isoliert Hintergrundprozesse per <strong>CpuService</strong> und gibt dir
+          <strong>84 granulare Echtzeit-Schalter</strong> mit Drift-Repair und 1-Klick-Rollback.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="https://github.com/Evading1337/4am-os/releases/latest/download/4am.exe" class="btn btn-blue btn-lg">
+            <span>Download 4am Installer &amp; Toolkit (.exe)</span>
+            <small id="exeMetaLabel">Standalone x64 · Built-in Playbook Engine</small>
+          </a>
+          <a href="https://github.com/Evading1337/4am-os/releases/latest/download/4am-OS.apbx" class="btn btn-slate btn-lg">
+            <span>Download 4am-OS.apbx</span>
+            <small>Standalone Playbook Package</small>
+          </a>
+        </div>
+
+        <div class="sha-bar">
+          <span class="dot-blue"></span>
+          <span>SHA-256 (<span id="verText">v1.0.4</span>):</span>
+          <code id="shaText">wird geladen...</code>
+        </div>
+      </div>
+
+      <!-- 1:1 INTERACTIVE SCREENSHOT-STYLE APP SHOWCASE -->
+      <div class="container" id="preview">
+        <div class="utility-window">
+          <!-- Centered Titlebar -->
+          <div class="uw-titlebar">
+            <div class="uw-spacer"></div>
+            <div class="uw-title-center">
+              <span class="uw-mini-icon">4</span>
+              <span>4am Tweaking Utility</span>
+            </div>
+            <div class="uw-winbtns">
+              <span>─</span><span>□</span><span>✕</span>
+            </div>
+          </div>
+
+          <div class="uw-body">
+            <!-- Left Sidebar -->
+            <aside class="uw-sidebar">
+              <div class="uw-brand">
+                <span class="brand-icon sm"><b>4</b><small>am</small></span>
+                <span class="brand-text sm">4am<span>.gg</span></span>
+              </div>
+              <div class="uw-divider"></div>
+              <div class="uw-nav" id="uwSidebarNav">
+                <button class="uw-tab active" data-tab="General">General</button>
+                <button class="uw-tab" data-tab="OS Playbook">OS Playbook</button>
+                <button class="uw-tab" data-tab="CPU Service">CPU Service</button>
+                <button class="uw-tab" data-tab="Privacy">Privacy</button>
+                <button class="uw-tab" data-tab="Power">Power</button>
+                <button class="uw-tab" data-tab="Network">Network</button>
+                <button class="uw-tab" data-tab="Advanced">Advanced</button>
+                <button class="uw-tab" data-tab="NVIDIA">NVIDIA</button>
+                <button class="uw-tab" data-tab="Mitigations">Mitigations</button>
+                <button class="uw-tab" data-tab="Services">Services</button>
+              </div>
+              <div class="uw-divider"></div>
+              <div class="uw-bottom-pill">★ 84 tweaks unlocked</div>
+              <div class="uw-mode-pill">Pro · Live Engine ↗</div>
+            </aside>
+
+            <!-- Right Grouped Workspace -->
+            <div class="uw-workspace">
+              <!-- Top Progress Card ("4 of 15 applied" + "11 not applied" + blue bar) -->
+              <div class="uw-progress-card">
+                <div class="uw-prog-top">
+                  <div>
+                    <strong id="uwAppliedNum">4</strong>
+                    <span id="uwTotalLabel"> of 7 applied</span>
+                  </div>
+                  <span class="uw-notapplied-pill" id="uwNotAppliedPill">3 not applied</span>
+                </div>
+                <div class="uw-prog-track">
+                  <div class="uw-prog-fill" id="uwProgFill" style="width: 57%"></div>
+                </div>
+              </div>
+
+              <!-- Grouped Section Cards -->
+              <div id="uwGroupsContainer"></div>
+
+              <!-- Floating Bottom Pill -->
+              <div class="uw-floating-wrap" id="uwFloatingWrap">
+                <div class="uw-floating-pill">
+                  <span class="blue-arrow">↓</span>
+                  <span id="uwFloatingText">3 tweaks not applied below</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4AM OS PLAYBOOK & XOS-STYLE ARCHITECTURE -->
+    <section class="section" id="playbook">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">PLAYBOOK ARCHITECTURE</span>
+          <h2>Warum ein Playbook auf Stock-Windows besser ist als jede Custom-ISO</h2>
+          <p>Manipulierte Windows-ISOs brechen Treiber, Sicherheitsupdates und Anti-Cheats. 4am OS formt dein originales Windows transparent um – jederzeit einzeln umschaltbar.</p>
+        </div>
+
+        <div class="grid-2" id="cpuservice">
+          <div class="info-card">
+            <h3>Built-in Playbook Engine (Kein Dritt-Tool nötig)</h3>
+            <p>Starte die komplette <strong>4am OS Transformation</strong> direkt in <code>4am.exe</code> mit Live-Fortschritt, Abbruch-Option und Stable/Beta-Channel – inklusive Entfernung von 22+ Consumer-AppX-Paketen, Deaktivierung versteckter Telemetrie-Tasks, eigenem 4K-Wallpaper und <code>4am OS</code> Desktop-Toolbox.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>4am CpuService — P-Core / E-Core &amp; Game Priority</h3>
+            <p>Isoliert Hintergrundprozesse (<em>Discord, Chrome, Edge, Spotify, SteamWebHelper</em>) automatisch auf deine hinteren Threads / E-Cores, während Spiele (<em>CS2, Valorant, Fortnite, Apex, CoD</em>) per nativem Windows-Kernel <code>IFEO PerfOptions</code> hohe CPU- &amp; I/O-Priorität erhalten.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Settings Drift Detection &amp; 1-Click Repair</h3>
+            <p>Monatliche Windows-Updates setzen oft heimlich Dienste oder Registry-Keys zurück. <strong>4am</strong> vergleicht deinen gespeicherten Zielzustand automatisch mit den Live-Werten und repariert jeden Drift mit einem Klick.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Granulares Post-Install Toolkit &amp; Rollback</h3>
+            <p>Schalte UAC-Dimming, Toast-Popups, 5% Defender-Scan-Limit, VBS/HVCI, PCIe MSI-Mode, Nagle's Algorithmus oder das klassische Kontextmenü einzeln ein und aus – ohne dein Betriebssystem neu aufzusetzen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE MODULE GUIDE -->
+    <section class="section section-darker" id="guide">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">DOCUMENTATION</span>
+          <h2>Alle Module &amp; Sektionen in 4am OS</h2>
+          <p>Übersicht der in der Utility und im Playbook enthaltenen Optimierungsgruppen.</p>
+        </div>
+
+        <div class="guide-box">
+          <div class="guide-tabs" id="guideTabs"></div>
+          <div class="guide-panel" id="guidePanel"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-icon sm"><b>4</b><small>am</small></span>
+        <span class="brand-text sm">4am<span>.gg</span></span>
+        <span class="footer-sub">Windows 10 &amp; 11 Playbook + Toolkit</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Evading1337/4am-os/releases/latest/download/4am.exe">4am.exe</a>
+        <a href="https://github.com/Evading1337/4am-os/releases/latest/download/4am-OS.apbx">4am-OS.apbx</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
